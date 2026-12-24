@@ -1,0 +1,106 @@
+{
+  "name": "Belema J. Debela",
+  "firstName": "Belema",
+  "pronouns": "he/him",
+  "photo": "/profile.png",
+  "headline": "Computer Science student at NYU building machine learning systems and full-stack web applications.",
+  "roles": [
+    "Machine Learning Engineer",
+    "Full-Stack Developer",
+    "Computer Vision Researcher",
+    "CS @ NYU"
+  ],
+  "bio": [
+    "I'm a Computer Science student at New York University with a minor in Applied Mathematics, graduating in May 2028. I love working where deep learning research meets real-world software.",
+    "As a Machine Learning Research Assistant, I fine-tuned ResNet models on 60k+ phytoplankton images, reaching 99.27% test accuracy, and built a long-tail learning framework that moves classes from zero-shot to few-shot to fully supervised learning as new data arrives.",
+    "As a Full-Stack Developer Intern at WeGo Ride in Ethiopia, I shipped 5+ production features, cut page load time by about 30%, and automated payment verification with an OCR pipeline. I'm currently going deeper into LLM engineering: RAG, QLoRA fine-tuning, and AI agents."
+  ],
+  "lookingFor": "Software engineering and machine learning internships, research opportunities, and collaborations.",
+  "contact": {
+    "email": "bjd8427@nyu.edu",
+    "phone": "+1 (202) 351-2786",
+    "linkedin": "https://linkedin.com/in/belema-debela",
+    "github": "https://github.com/belemako"
+  },
+  "resumeUrl": "/Belema-Debela-Resume.pdf",
+  "stats": [
+    { "value": "99.27%", "label": "test accuracy on 60k+ images" },
+    { "value": "5+", "label": "production features shipped" },
+    { "value": "~30%", "label": "faster page loads at WeGo" },
+    { "value": "4", "label": "spoken languages" }
+  ],
+  "education": [
+    {
+      "school": "New York University",
+      "degree": "B.S. in Computer Science",
+      "minor": "Applied Mathematics",
+      "graduation": "May 2028",
+      "coursework": [
+        "Data Structures",
+        "Algorithms",
+        "Discrete Mathematics",
+        "Linear Algebra",
+        "Multivariable Calculus",
+        "Probability & Statistics",
+        "Computer Systems Organization",
+        "Data Management & Analysis",
+        "Artificial Intelligence",
+        "Applied Internet Technology",
+        "Deep Learning",
+        "Computer Vision",
+        "Computer Programming for Engineers",
+        "Calculus I"
+      ],
+      "ongoing": "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents"
+    }
+  ],
+  "skills": {
+    "Programming": ["Python", "C++", "JavaScript", "HTML", "CSS", "MATLAB", "Stata", "Processing"],
+    "Tools & Libraries": ["PyTorch", "Pandas", "NumPy", "React", "Node.js", "Express", "MongoDB", "SQLite", "Unity", "CapCut"],
+    "AI / ML": ["Deep Learning", "Computer Vision", "Transfer Learning", "Long-tail Learning", "LLMs", "RAG", "QLoRA", "Agents"],
+    "Spoken Languages": ["English (Fluent)", "Amharic (Native)", "Oromo (Native)", "French (Beginner)"]
+  },
+  "experience": [
+    {
+      "role": "Machine Learning Research Assistant",
+      "organization": "",
+      "location": "",
+      "start": "June 2025",
+      "end": "Feb 2026",
+      "type": "research",
+      "highlights": [
+        "Developed and fine-tuned deep learning models (ResNet18/ResNet50) in PyTorch for phytoplankton image classification on 60k+ images, reaching 99.27% test accuracy.",
+        "Optimized data loading and preprocessing with PyTorch DataLoader and symlink-based dataset structuring on HPC clusters, reducing storage overhead and streamlining training.",
+        "Implemented evaluation metrics (accuracy, AUROC, AUPRC, confusion matrix) to diagnose class imbalance and improve model robustness.",
+        "Developed a long-tail learning framework that adaptively transitions classes from zero-shot to few-shot to supervised learning as new data emerges."
+      ]
+    },
+    {
+      "role": "Full-Stack Website Developer Intern",
+      "organization": "WeGo Ride",
+      "location": "Adama, Ethiopia",
+      "start": "June 2025",
+      "end": "Aug 2025",
+      "type": "work",
+      "highlights": [
+        "Shipped 5+ production features with design and product teams, improving rider booking efficiency and reducing page load time by ~30%.",
+        "Supported code reviews, testing, and deployments, contributing to 95%+ unit test coverage and 20% fewer post-deployment bugs.",
+        "Partnered with a cross-functional team of 6 designers to streamline deployments, cutting the release cycle from 2 weeks to 5 days.",
+        "Automated paper-based payment verification with an OCR and rules-driven pipeline, halving verification time with ~35% fewer manual errors."
+      ]
+    },
+    {
+      "role": "Public Relations & Publication Chair",
+      "organization": "NYU National Society of Black Engineers (NSBE)",
+      "location": "Abu Dhabi, UAE",
+      "start": "Sept 2024",
+      "end": "Dec 2024",
+      "type": "leadership",
+      "highlights": [
+        "Doubled event participation by producing weekly online newsletters, and boosted recruitment through brochure design for Club Fest and other events.",
+        "Strengthened multi-group event planning by representing NSBE on the Student Council Publications Committee.",
+        "Ensured accurate, on-time submission of the Communications Zone section in monthly chapter reports."
+      ]
+    }
+  ]
+}

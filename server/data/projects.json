@@ -1,0 +1,181 @@
+[
+  {
+    "id": "mokiva-ai",
+    "title": "Mokiva AI",
+    "date": "2026 – Present",
+    "category": "ml",
+    "featured": true,
+    "tags": [
+      "Python",
+      "Gradio",
+      "LLMs",
+      "Whisper",
+      "Text-to-Speech",
+      "pytest"
+    ],
+    "summary": "An AI mock interview coach for software and AI engineering roles, with voice input and spoken feedback. Currently in development.",
+    "highlights": [
+      "Runs a realistic interview: one question at a time, short feedback on each answer, then the next question.",
+      "Paste a job description to get questions tailored to the role's responsibilities and tech stack.",
+      "Switch between OpenAI, Gemini, and Groq models, with streaming replies.",
+      "Answer by typing or by voice: Whisper (via Groq) transcribes speech and the coach speaks its feedback back.",
+      "Tested with pytest using a fake model client (no API keys needed) and GitHub Actions CI; deployable as a Hugging Face Space."
+    ],
+    "links": {
+      "github": "https://github.com/belemako/Mokiva-AI"
+    }
+  },
+  {
+    "id": "detr-forward-hook",
+    "title": "DETR Moved-Object Detection",
+    "date": "Dec 2025",
+    "category": "ml",
+    "featured": false,
+    "tags": [
+      "PyTorch",
+      "DETR",
+      "Transformers",
+      "Computer Vision",
+      "Hugging Face",
+      "HPC"
+    ],
+    "summary": "A computer vision pipeline that detects moved objects between two images by comparing DETR backbone features.",
+    "highlights": [
+      "Used a PyTorch forward hook to extract intermediate CNN features from DETR's ResNet backbone for each image.",
+      "Computed the feature difference between the two images and fed it into DETR's transformer only, not the full model.",
+      "Trained new classification and bounding-box regression heads on top of the transformer output.",
+      "Modular training and evaluation code, with a Slurm batch script for running on an HPC cluster."
+    ],
+    "links": {
+      "github": "https://github.com/belemako/DETR-Forward-Hook-"
+    }
+  },
+  {
+    "id": "phytoplankton-long-tail",
+    "title": "Long-Tail Phytoplankton Classification",
+    "date": "2025 – 2026",
+    "category": "ml",
+    "featured": true,
+    "tags": [
+      "PyTorch",
+      "ResNet",
+      "Computer Vision",
+      "HPC"
+    ],
+    "summary": "Deep learning research classifying 60k+ phytoplankton images with ResNet models, plus a framework that adapts as rare classes gain data.",
+    "highlights": [
+      "Fine-tuned ResNet18/ResNet50 to 99.27% test accuracy.",
+      "Long-tail framework moving classes from zero-shot to few-shot to supervised learning.",
+      "Diagnosed class imbalance with AUROC, AUPRC, and confusion matrices.",
+      "Symlink-based dataset structuring on HPC clusters to cut storage overhead."
+    ],
+    "links": {}
+  },
+  {
+    "id": "essayrev",
+    "title": "EssayRev",
+    "date": "Nov 2025",
+    "category": "web",
+    "featured": true,
+    "tags": [
+      "Express",
+      "MongoDB",
+      "Mongoose",
+      "Tailwind",
+      "Vitest",
+      "Playwright"
+    ],
+    "summary": "A full-stack essay peer-review platform with public/private sharing, reviews, ratings, and access controls.",
+    "highlights": [
+      "Users can add, edit, and share essays publicly or privately and receive reviews and ratings.",
+      "Session handling and schema-driven Mongoose models.",
+      "End-to-end reliability with ESLint, Vitest unit tests, and Playwright browser tests."
+    ],
+    "links": {
+      "github": "https://github.com/belemako/essayrev"
+    }
+  },
+  {
+    "id": "cinema-db",
+    "title": "Cinema Management Database",
+    "date": "Apr 2025",
+    "category": "data",
+    "featured": true,
+    "tags": [
+      "SQLite",
+      "SQL",
+      "Database Design",
+      "Triggers"
+    ],
+    "summary": "A relational schema for end-to-end cinema operations: tickets, screenings, seating, payments, and loyalty.",
+    "highlights": [
+      "12+ tables normalized to BCNF, cutting redundant storage by ~35%.",
+      "PK/FK/UNIQUE/CHECK constraints on every table plus 8 business-logic triggers that blocked 200+ invalid inserts.",
+      "Role-based views (manager/staff) for least-privilege access, passing 20/20 access-control tests.",
+      "Indexed hot paths and generated 5k synthetic transactions to keep reporting fast."
+    ],
+    "links": {}
+  },
+  {
+    "id": "fashion-mnist",
+    "title": "Clothing Image Classification Pipeline",
+    "date": "Jan 2025",
+    "category": "ml",
+    "featured": false,
+    "tags": [
+      "Python",
+      "PyTorch",
+      "Torchvision"
+    ],
+    "summary": "An end-to-end image classification pipeline training a lightweight neural network on FashionMNIST.",
+    "highlights": [
+      "~86% test accuracy with under 110K parameters.",
+      "Sub-second inference per batch."
+    ],
+    "links": {
+      "github": "https://github.com/belemako/fashionmnist-classifier"
+    }
+  },
+  {
+    "id": "wego-ocr",
+    "title": "OCR Payment Verification",
+    "date": "Summer 2025",
+    "category": "web",
+    "featured": false,
+    "tags": [
+      "OCR",
+      "Automation",
+      "Full-Stack"
+    ],
+    "summary": "Built at WeGo Ride: an OCR and rules-driven pipeline replacing paper-based payment verification.",
+    "highlights": [
+      "Halved verification time.",
+      "~35% fewer manual errors."
+    ],
+    "links": {}
+  },
+  {
+    "id": "ai-portfolio",
+    "title": "AI-Powered Portfolio",
+    "date": "Dec 2026",
+    "category": "web",
+    "featured": false,
+    "tags": [
+      "React",
+      "Node.js",
+      "Express",
+      "SQLite",
+      "LLM",
+      "Tailwind"
+    ],
+    "summary": "This site: a full-stack portfolio with an LLM chat assistant, email notifications, and an admin dashboard.",
+    "highlights": [
+      "Streaming AI assistant grounded in my resume and project data.",
+      "Contact form and in-chat contact requests that email me instantly.",
+      "Admin dashboard with messages, chat logs, and visitor analytics."
+    ],
+    "links": {
+      "github": "https://github.com/belemako"
+    }
+  }
+]
