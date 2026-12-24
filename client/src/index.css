@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-paper: #f6f5fb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-zinc-700 antialiased dark:bg-zinc-950 dark:text-zinc-200;
+}
+
+::selection {
+  @apply bg-indigo-500/25;
+}
+
+@utility card {
+  @apply relative rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_12px_32px_-16px_rgba(79,70,229,0.18)] dark:border-zinc-800 dark:bg-zinc-900/60 dark:shadow-none dark:backdrop-blur;
+}
+
+@utility chip {
+  @apply inline-flex items-center rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700 dark:border-zinc-700 dark:bg-zinc-800/70 dark:text-zinc-300;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@utility btn-primary {
+  @apply btn bg-indigo-600 text-white shadow-lg shadow-indigo-600/25 hover:-translate-y-0.5 hover:bg-indigo-500 hover:shadow-indigo-500/30;
+}
+
+@utility btn-ghost {
+  @apply btn border border-zinc-200 bg-white text-zinc-800 shadow-sm hover:-translate-y-0.5 hover:border-indigo-300 hover:text-indigo-600 dark:border-zinc-700 dark:bg-transparent dark:text-zinc-200 dark:shadow-none dark:hover:border-zinc-600 dark:hover:bg-zinc-800 dark:hover:text-white;
+}
+
+@utility input {
+  @apply w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:shadow-none;
+}
+
+@utility gradient-text {
+  @apply bg-linear-to-r from-indigo-600 via-violet-600 to-emerald-500 bg-clip-text text-transparent dark:from-indigo-500 dark:via-violet-500 dark:to-emerald-400;
+}
+
+/* Cursor spotlight: Home sets --mx/--my on the hovered card. */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(99 102 241 / 0.1), transparent 45%);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.dark .card::before {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(129 140 248 / 0.12), transparent 45%);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.visible {
+  animation: fade-up 0.6s ease-out forwards;
+}
+
+.pop {
+  animation: fade-up 0.18s ease-out;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.caret {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+@keyframes flash {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(99 102 241 / 0); }
+  30% { box-shadow: 0 0 0 4px rgb(99 102 241 / 0.6); }
+}
+
+.flash {
+  animation: flash 1.6s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; }
+  .reveal.visible, .caret, .float, .spin-slow, .flash { animation: none; }
+}
