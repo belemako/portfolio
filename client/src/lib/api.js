@@ -1,5 +1,11 @@
+// Empty in local dev (Vite proxies /api); set to the Cloud Run URL for the GitHub Pages build.
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
+/** Resolves site-relative asset paths like "/profile.png" against the deploy base path. */
+export const asset = (path) => (path?.startsWith('/') ? `${import.meta.env.BASE_URL}${path.slice(1)}` : path);
+
 export async function api(path, { method = 'GET', body, token } = {}) {
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_BASE}/api${path}`, {
     method,
     headers: {
       ...(body ? { 'Content-Type': 'application/json' } : {}),
@@ -19,7 +25,7 @@ export async function api(path, { method = 'GET', body, token } = {}) {
 }
 
 export async function streamChat({ sessionId, messages, onToken, signal }) {
-  const res = await fetch('/api/chat', {
+  const res = await fetch(`${API_BASE}/api/chat`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ sessionId, messages }),

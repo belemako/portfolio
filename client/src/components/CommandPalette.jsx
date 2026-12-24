@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Copy, CornerDownLeft, Download, FileCode2, Hash, Moon, Search, Sparkles } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from './icons.jsx';
-import { openChat } from '../lib/api.js';
+import { asset, openChat } from '../lib/api.js';
 import { copyText, scrollToId, toggleTheme } from '../lib/ui.js';
 
 const sections = [
@@ -70,7 +70,7 @@ export default function CommandPalette({ profile, projects }) {
         run: () => focusProject(p.id),
       })),
       { group: 'Actions', label: 'Toggle dark / light mode', icon: Moon, run: () => toggleTheme() },
-      { group: 'Actions', label: 'Download resume', icon: Download, run: () => window.open(profile.resumeUrl, '_blank') },
+      { group: 'Actions', label: 'Download resume', icon: Download, run: () => window.open(asset(profile.resumeUrl), '_blank') },
       { group: 'Actions', label: 'Copy email address', hint: profile.contact.email, icon: Copy, run: () => copyText(profile.contact.email, 'Email copied') },
       { group: 'Actions', label: 'Open GitHub', icon: GitHubIcon, run: () => window.open(profile.contact.github, '_blank') },
       { group: 'Actions', label: 'Open LinkedIn', icon: LinkedInIcon, run: () => window.open(profile.contact.linkedin, '_blank') },

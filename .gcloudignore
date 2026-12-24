@@ -1,0 +1,14 @@
+# Files NOT uploaded by `gcloud run deploy --source .`
+.gcloudignore
+.git
+.github
+**/node_modules
+**/.env
+**/*.db
+**/*.db-shm
+**/*.db-wal
+client/*
+!client/package.json
+**/.DS_Store
+**/coverage
+server/test

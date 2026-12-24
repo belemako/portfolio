@@ -39,11 +39,43 @@ Everything on the site and everything the chatbot knows comes from two files. Ed
 
 ## Deploy
 
-One Node service serves both the API and the built frontend:
+The front end goes on **GitHub Pages** (`https://belemako.github.io/portfolio/`) and the API on **Google Cloud Run**.
+
+### 1. Back end → Cloud Run
+
+One-time setup (needs a Google account with billing linked; usage stays inside the free tier):
 
 ```bash
-npm install && npm run build   # build command
-npm start                      # start command
+brew install --cask google-cloud-sdk
+gcloud auth login
+gcloud projects create belema-portfolio-<random-suffix>      # or pick an existing project
+gcloud config set project belema-portfolio-<random-suffix>
+# Link billing: console.cloud.google.com → Billing → link this project
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com
 ```
 
-On hosts like Render or Railway, set the env vars above and attach a persistent disk for `server/data/portfolio.db` (or set `DB_PATH` to a path on the disk) so messages survive redeploys.
+Deploy (run from the repo root; re-run this after any server change):
+
+```bash
+gcloud run deploy portfolio-api --source . --region us-east1 \
+  --allow-unauthenticated --max-instances 1 --memory 512Mi \
+  --set-env-vars "CORS_ORIGIN=https://belemako.github.io,OPENAI_BASE_URL=https://api.groq.com/openai/v1,OPENAI_MODEL=openai/gpt-oss-120b,SMTP_HOST=smtp.gmail.com,SMTP_PORT=465,NOTIFY_EMAIL=you@example.com"
+```
+
+Then add the secrets in the Cloud Console (Cloud Run → `portfolio-api` → **Edit & deploy new revision** → **Variables & secrets**): `OPENAI_API_KEY`, `SMTP_USER`, `SMTP_PASS`, `ADMIN_PASSWORD`, `SESSION_SECRET`. Never commit them.
+
+The command prints a URL like `https://portfolio-api-xxxxx.us-east1.run.app`; check `<URL>/api/health`.
+
+> Cloud Run's filesystem is temporary: SQLite data (messages, chat logs, views) resets when the instance restarts. Email notifications are the durable record of contact requests. `--max-instances 1` keeps all traffic on one database and caps cost. Set a budget alert under Billing → Budgets & alerts.
+
+### 2. Front end → GitHub Pages
+
+1. Repo **Settings → Pages → Source: GitHub Actions**.
+2. Repo **Settings → Secrets and variables → Actions → Variables → New variable**: `VITE_API_URL` = the Cloud Run URL (no trailing slash).
+3. Push to `main` (or run the workflow manually under **Actions**). `.github/workflows/deploy-pages.yml` builds `client/` with the right base path and publishes it.
+
+The admin dashboard lives at `https://belemako.github.io/portfolio/admin`.
+
+### Single-server alternative
+
+One Node service can also serve both the API and the built front end: `npm install && npm run build`, then `npm start`.

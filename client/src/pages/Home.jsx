@@ -12,7 +12,7 @@ import Footer from '../components/Footer.jsx';
 import ChatWidget from '../components/ChatWidget.jsx';
 import CommandPalette from '../components/CommandPalette.jsx';
 import { ScrollProgress, Toaster } from '../components/ScrollExtras.jsx';
-import { api } from '../lib/api.js';
+import { api, asset } from '../lib/api.js';
 import { usePortfolioData, useReveal } from '../lib/hooks.js';
 
 function useCardSpotlight() {
@@ -65,7 +65,7 @@ export default function Home() {
       </div>
       <ScrollProgress />
       <Toaster />
-      <Navbar resumeUrl={profile.resumeUrl} />
+      <Navbar resumeUrl={asset(profile.resumeUrl)} />
       <main>
         <Hero profile={profile} />
         <About profile={profile} />

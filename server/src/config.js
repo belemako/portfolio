@@ -8,7 +8,11 @@ export const config = {
   port: Number(env.PORT) || 3001,
   isProd: env.NODE_ENV === 'production',
   dbPath: env.DB_PATH || fileURLToPath(new URL('../data/portfolio.db', import.meta.url)),
-  corsOrigin: env.CORS_ORIGIN || '',
+  // Comma-separated list of front-end origins allowed to call the API, e.g. https://belemako.github.io
+  corsOrigins: (env.CORS_ORIGIN || '')
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean),
   githubToken: env.GITHUB_TOKEN || '',
 
   ai: {
@@ -16,6 +20,7 @@ export const config = {
     model: env.OPENAI_MODEL || 'gpt-4o-mini',
     baseURL: env.OPENAI_BASE_URL || undefined,
   },
+  
 
   mail: {
     host: env.SMTP_HOST || '',

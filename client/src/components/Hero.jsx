@@ -1,5 +1,5 @@
 import { ArrowRight, Mail, Sparkles } from 'lucide-react';
-import { openChat } from '../lib/api.js';
+import { asset, openChat } from '../lib/api.js';
 import { useTypewriter } from '../lib/hooks.js';
 import { GitHubIcon, LinkedInIcon } from './icons.jsx';
 
@@ -63,7 +63,7 @@ export default function Hero({ profile }) {
               <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-indigo-500 via-violet-500 to-emerald-400 opacity-30 blur-2xl dark:opacity-40" />
               <div className="spin-slow absolute -inset-1.5 rounded-full bg-[conic-gradient(from_0deg,#6366f1,#8b5cf6,#34d399,#6366f1)] opacity-80" />
               <div className="relative h-56 w-56 overflow-hidden rounded-full border-4 border-paper bg-gradient-to-br from-indigo-200 via-violet-200 to-emerald-100 shadow-2xl sm:h-72 sm:w-72 lg:h-96 lg:w-96 dark:border-zinc-950 dark:from-indigo-500/30 dark:via-violet-500/20 dark:to-emerald-400/30">
-                <img src={profile.photo} alt={`${profile.name}, ${profile.pronouns}`} className="h-full w-full object-cover" />
+                <img src={asset(profile.photo)} alt={`${profile.name}, ${profile.pronouns}`} className="h-full w-full object-cover" />
               </div>
               <div className="absolute -bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-zinc-800 shadow-lg dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100">
                 <span>🎓</span> CS @ NYU · {profile.pronouns}

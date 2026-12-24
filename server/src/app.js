@@ -13,8 +13,13 @@ import githubRoutes from './routes/github.js';
 export function createApp() {
   const app = express();
   app.set('trust proxy', 1);
-  app.use(helmet({ contentSecurityPolicy: config.isProd ? undefined : false }));
-  app.use(cors(config.corsOrigin ? { origin: config.corsOrigin } : undefined));
+  app.use(
+    helmet({
+      contentSecurityPolicy: config.isProd ? undefined : false,
+      crossOriginResourcePolicy: { policy: config.corsOrigins.length ? 'cross-origin' : 'same-origin' },
+    }),
+  );
+  app.use(cors(config.corsOrigins.length ? { origin: config.corsOrigins } : undefined));
   app.use(express.json({ limit: '100kb' }));
 
   app.use('/api', publicRoutes);
