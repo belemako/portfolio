@@ -60,17 +60,17 @@ export function fallbackReply(question) {
   if (has('contact', 'hire', 'hiring', 'email', 'reach', 'touch', 'talk', 'interview', 'connect', 'collaborat', 'meet', 'message him', 'message her', 'recruit')) {
     return `${name} would love to hear from you! Leave your details below and he'll get an email right away.\n${CONTACT_TOKEN}`;
   }
-  if (has('research', 'phytoplankton', 'resnet', 'long-tail', 'long tail')) {
+  if (has('isoryn', 'co-founder', 'cofounder', 'co founder')) {
+    const exp = profile.experience.find((e) => e.organization === 'IsoRyn Lab');
+    return `At **${exp.organization}** in ${exp.location}, ${name} is a ${exp.role} (${exp.start} – ${exp.end}):\n${list(exp.highlights)}`;
+  }
+  if (has('research', 'phytoplankton', 'resnet', 'long-tail', 'long tail', 'nyu abu dhabi')) {
     const exp = profile.experience.find((e) => e.type === 'research');
-    return `As a **${exp.role}** (${exp.start} – ${exp.end}), ${name}:\n${list(exp.highlights)}`;
+    return `As a **${exp.role}** at ${exp.organization} (${exp.start} – ${exp.end}), ${name}:\n${list(exp.highlights)}`;
   }
   if (has('wego', 'intern')) {
     const exp = profile.experience.find((e) => e.organization === 'WeGo Ride');
     return `At **${exp.organization}** in ${exp.location}, ${name} worked as a ${exp.role}:\n${list(exp.highlights)}`;
-  }
-  if (has('nsbe', 'leadership', 'club')) {
-    const exp = profile.experience.find((e) => e.type === 'leadership');
-    return `${name} served as **${exp.role}** at ${exp.organization}:\n${list(exp.highlights)}`;
   }
   const project = projects.find((p) =>
     p.title.toLowerCase().split(/\W+/).some((w) => w.length > 4 && q.includes(w)),

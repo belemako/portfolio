@@ -1,5 +1,53 @@
 [
   {
+    "id": "moved-object-detection",
+    "title": "Moved Object Detection Service",
+    "date": "Dec 2026",
+    "category": "ml",
+    "featured": true,
+    "tags": [
+      "Python",
+      "FastAPI",
+      "Redis",
+      "PostgreSQL",
+      "Docker",
+      "Hugging Face DETR"
+    ],
+    "summary": "A service that uses Hugging Face DETR to compare before-and-after photos from a fixed camera and return an annotated image plus a JSON report of moved, appeared, or disappeared objects.",
+    "highlights": [
+      "Compares two photos from a fixed camera with Hugging Face DETR and returns an annotated image plus a JSON report of moved, appeared, or disappeared objects.",
+      "Designed an asynchronous FastAPI, PostgreSQL, and Redis pipeline so uploads return a job ID immediately while workers process detection in the background, with up to 3 automatic retries for failed jobs.",
+      "Packaged the API, workers, PostgreSQL, and Redis with Docker Compose.",
+      "On one CPU machine, 3 workers limited to 2 threads each finished 24 jobs in 42.4s, 1.39x faster than one worker (58.9s)."
+    ],
+    "links": {
+      "github": "https://github.com/belemako/moved-object-detection-service"
+    }
+  },
+  {
+    "id": "noenglish",
+    "title": "NoEnglish",
+    "date": "2026 – Present",
+    "category": "web",
+    "featured": true,
+    "tags": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Supabase",
+      "Flutter"
+    ],
+    "summary": "Learner-facing language app from IsoRyn Lab with guided conversation practice in Afaan Oromo and Amharic.",
+    "highlights": [
+      "Built the learner-facing web app with React, TypeScript, Vite, and Supabase.",
+      "Modeled multilingual lesson content in Supabase.",
+      "Conversation UI with language switching, scoring, and optional English translations for Oromo and Amharic."
+    ],
+    "links": {
+      "github": "https://github.com/belemako/NoEnglish"
+    }
+  },
+  {
     "id": "mokiva-ai",
     "title": "Mokiva AI",
     "date": "2026 – Present",
@@ -8,73 +56,26 @@
     "tags": [
       "Python",
       "Gradio",
-      "LLMs",
-      "Whisper",
-      "Text-to-Speech",
-      "pytest"
+      "OpenAI",
+      "Gemini",
+      "Groq",
+      "Whisper"
     ],
-    "summary": "An AI mock interview coach for software and AI engineering roles, with voice input and spoken feedback. Currently in development.",
+    "summary": "An AI mock-interview coach with job-description-specific questions, switchable models, voice answers, and spoken feedback.",
     "highlights": [
-      "Runs a realistic interview: one question at a time, short feedback on each answer, then the next question.",
-      "Paste a job description to get questions tailored to the role's responsibilities and tech stack.",
-      "Switch between OpenAI, Gemini, and Groq models, with streaming replies.",
-      "Answer by typing or by voice: Whisper (via Groq) transcribes speech and the coach speaks its feedback back.",
-      "Tested with pytest using a fake model client (no API keys needed) and GitHub Actions CI; deployable as a Hugging Face Space."
+      "Built in Python and Gradio as an IsoRyn Lab prototype.",
+      "Paste a job description to get questions tailored to the role.",
+      "Switch between OpenAI, Gemini, and Groq models.",
+      "Voice answers via Whisper, with spoken feedback from the coach."
     ],
     "links": {
       "github": "https://github.com/belemako/Mokiva-AI"
     }
   },
   {
-    "id": "detr-forward-hook",
-    "title": "DETR Moved-Object Detection",
-    "date": "Dec 2025",
-    "category": "ml",
-    "featured": false,
-    "tags": [
-      "PyTorch",
-      "DETR",
-      "Transformers",
-      "Computer Vision",
-      "Hugging Face",
-      "HPC"
-    ],
-    "summary": "A computer vision pipeline that detects moved objects between two images by comparing DETR backbone features.",
-    "highlights": [
-      "Used a PyTorch forward hook to extract intermediate CNN features from DETR's ResNet backbone for each image.",
-      "Computed the feature difference between the two images and fed it into DETR's transformer only, not the full model.",
-      "Trained new classification and bounding-box regression heads on top of the transformer output.",
-      "Modular training and evaluation code, with a Slurm batch script for running on an HPC cluster."
-    ],
-    "links": {
-      "github": "https://github.com/belemako/DETR-Forward-Hook-"
-    }
-  },
-  {
-    "id": "phytoplankton-long-tail",
-    "title": "Long-Tail Phytoplankton Classification",
-    "date": "2025 – 2026",
-    "category": "ml",
-    "featured": true,
-    "tags": [
-      "PyTorch",
-      "ResNet",
-      "Computer Vision",
-      "HPC"
-    ],
-    "summary": "Deep learning research classifying 60k+ phytoplankton images with ResNet models, plus a framework that adapts as rare classes gain data.",
-    "highlights": [
-      "Fine-tuned ResNet18/ResNet50 to 99.27% test accuracy.",
-      "Long-tail framework moving classes from zero-shot to few-shot to supervised learning.",
-      "Diagnosed class imbalance with AUROC, AUPRC, and confusion matrices.",
-      "Symlink-based dataset structuring on HPC clusters to cut storage overhead."
-    ],
-    "links": {}
-  },
-  {
     "id": "essayrev",
     "title": "EssayRev",
-    "date": "Nov 2025",
+    "date": "Dec 2025",
     "category": "web",
     "featured": true,
     "tags": [
@@ -85,11 +86,12 @@
       "Vitest",
       "Playwright"
     ],
-    "summary": "A full-stack essay peer-review platform with public/private sharing, reviews, ratings, and access controls.",
+    "summary": "A full-stack essay peer-review platform for adding and editing essays, public or private sharing, reviews, ratings, and access controls.",
     "highlights": [
-      "Users can add, edit, and share essays publicly or privately and receive reviews and ratings.",
-      "Session handling and schema-driven Mongoose models.",
-      "End-to-end reliability with ESLint, Vitest unit tests, and Playwright browser tests."
+      "Built with Express, MongoDB/Mongoose, and Tailwind.",
+      "Users can add and edit essays, share them publicly or privately, and leave reviews and ratings with access controls.",
+      "Implemented session handling and schema-driven models.",
+      "End-to-end reliability with ESLint, Vitest, and Playwright."
     ],
     "links": {
       "github": "https://github.com/belemako/essayrev"
@@ -97,8 +99,8 @@
   },
   {
     "id": "cinema-db",
-    "title": "Cinema Management Database",
-    "date": "Apr 2025",
+    "title": "Cinema Management Database Design",
+    "date": "April 2025",
     "category": "data",
     "featured": true,
     "tags": [
@@ -107,75 +109,34 @@
       "Database Design",
       "Triggers"
     ],
-    "summary": "A relational schema for end-to-end cinema operations: tickets, screenings, seating, payments, and loyalty.",
+    "summary": "A normalized cinema schema for tickets, screenings, seating, and payments, with constraints, triggers, and role-based access.",
     "highlights": [
-      "12+ tables normalized to BCNF, cutting redundant storage by ~35%.",
-      "PK/FK/UNIQUE/CHECK constraints on every table plus 8 business-logic triggers that blocked 200+ invalid inserts.",
-      "Role-based views (manager/staff) for least-privilege access, passing 20/20 access-control tests.",
-      "Indexed hot paths and generated 5k synthetic transactions to keep reporting fast."
+      "Designed and normalized a BCNF (3.5NF) cinema schema across 12+ tables for tickets, screenings, seating, and payments.",
+      "Indexed hot paths and generated 5k transactions, cutting redundant storage by ~35%.",
+      "Enforced PK/FK/UNIQUE/CHECK constraints on every table and 8 business-logic triggers for seat holds, audits, and loyalty, preventing 200+ invalid inserts and removing 150+ lines of application code.",
+      "Restricted access with role-based manager and staff views, eliminating non-admin table access and passing 20/20 access-control tests."
     ],
     "links": {}
   },
   {
-    "id": "fashion-mnist",
-    "title": "Clothing Image Classification Pipeline",
-    "date": "Jan 2025",
+    "id": "phytoplankton-long-tail",
+    "title": "Long-Tail Phytoplankton Classification",
+    "date": "Aug 2025 – Feb 2026",
     "category": "ml",
     "featured": false,
     "tags": [
-      "Python",
       "PyTorch",
-      "Torchvision"
+      "ResNet",
+      "Computer Vision",
+      "HPC"
     ],
-    "summary": "An end-to-end image classification pipeline training a lightweight neural network on FashionMNIST.",
+    "summary": "NYU Abu Dhabi research classifying 60k+ phytoplankton images with ResNet models, plus a framework that adapts as rare classes gain data.",
     "highlights": [
-      "~86% test accuracy with under 110K parameters.",
-      "Sub-second inference per batch."
-    ],
-    "links": {
-      "github": "https://github.com/belemako/fashionmnist-classifier"
-    }
-  },
-  {
-    "id": "wego-ocr",
-    "title": "OCR Payment Verification",
-    "date": "Summer 2025",
-    "category": "web",
-    "featured": false,
-    "tags": [
-      "OCR",
-      "Automation",
-      "Full-Stack"
-    ],
-    "summary": "Built at WeGo Ride: an OCR and rules-driven pipeline replacing paper-based payment verification.",
-    "highlights": [
-      "Halved verification time.",
-      "~35% fewer manual errors."
+      "Fine-tuned ResNet18/ResNet50 to 99.27% test accuracy.",
+      "Long-tail framework moving classes from zero-shot to few-shot to supervised learning.",
+      "Diagnosed class imbalance with AUROC, AUPRC, and confusion matrices.",
+      "Symlink-based dataset structuring on HPC clusters to cut storage overhead."
     ],
     "links": {}
-  },
-  {
-    "id": "ai-portfolio",
-    "title": "AI-Powered Portfolio",
-    "date": "Dec 2026",
-    "category": "web",
-    "featured": false,
-    "tags": [
-      "React",
-      "Node.js",
-      "Express",
-      "SQLite",
-      "LLM",
-      "Tailwind"
-    ],
-    "summary": "This site: a full-stack portfolio with an LLM chat assistant, email notifications, and an admin dashboard.",
-    "highlights": [
-      "Streaming AI assistant grounded in my resume and project data.",
-      "Contact form and in-chat contact requests that email me instantly.",
-      "Admin dashboard with messages, chat logs, and visitor analytics."
-    ],
-    "links": {
-      "github": "https://github.com/belemako"
-    }
   }
 ]
